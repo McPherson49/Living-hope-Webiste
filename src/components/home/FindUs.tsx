@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import entrancePhoto from "../../../public/livinghopeImage.jpeg";
 import { site } from "@/content/site";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -73,8 +75,21 @@ export function FindUs() {
             </ButtonLink>
           </Reveal>
         </div>
-        <Reveal x={40} y={0} delay={0.1} className="min-h-80 lg:min-h-full">
-          <MapEmbed className="h-full min-h-80 lg:min-h-full" />
+        <Reveal x={40} y={0} delay={0.1} className="flex flex-col gap-6">
+          {/* Entrance photo, so first-time visitors know what to look for on arrival */}
+          <figure className="relative overflow-hidden rounded-3xl border border-line shadow-card">
+            <Image
+              src={entrancePhoto}
+              alt="Front entrance of Living Hope Hospital in Parakin, Ile-Ife, with the heart-shaped hospital sign above the door"
+              placeholder="blur"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="aspect-[16/9] w-full object-cover object-top"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-brand-950/80 to-transparent px-5 pb-4 pt-10 text-sm font-medium text-white">
+              Look for our heart-shaped sign at the entrance
+            </figcaption>
+          </figure>
+          <MapEmbed className="min-h-72 flex-1" />
         </Reveal>
       </div>
     </Section>
