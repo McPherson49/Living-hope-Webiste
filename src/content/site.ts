@@ -2,12 +2,13 @@
  * Facts only the hospital can confirm.
  *
  * ┌─ SAMPLE DATA ────────────────────────────────────────────────────────────┐
- * │ `sampleData` is TRUE: the phone numbers, email, street address, hours,   │
- * │ doctors, statistics and testimonials in src/content/ are demonstration   │
- * │ values so the design can be reviewed with realistic content. None of it  │
- * │ is real. While the flag is on, every page stays `noindex`, robots.txt    │
- * │ blocks crawlers, and the footer says so. Replace the sample values with  │
- * │ the hospital's real ones, then set `sampleData: false` to go live.       │
+ * │ `sampleData` is TRUE: the main phone and email are real, but the         │
+ * │ emergency and WhatsApp numbers, street address, hours, doctors,          │
+ * │ statistics and testimonials in src/content/ are demonstration values so  │
+ * │ the design can be reviewed with realistic content. While the flag is on, │
+ * │ every page stays `noindex`, robots.txt blocks crawlers, and the footer   │
+ * │ says so. Replace the sample values with the hospital's real ones, then   │
+ * │ set `sampleData: false` to go live.                                      │
  * └──────────────────────────────────────────────────────────────────────────┘
  *
  * Anything still in [square brackets] is an unconfirmed placeholder. It renders
@@ -30,13 +31,13 @@ export const site = {
   sampleData: true,
 
   contact: {
-    // Deliberately unroutable sample numbers (all-zero subscriber part) and a
-    // reserved `.example` email domain, so nothing here can reach a real person.
-    phone: "0803 000 0000",
+    // Real: phone and email. The emergency and WhatsApp numbers are still samples,
+    // deliberately unroutable (all-zero subscriber part) so they reach no one.
+    phone: "+234 902 737 6743",
     /** Set separately if the emergency line differs from the main number. */
     emergencyPhone: "0803 000 0001",
-    whatsapp: "0803 000 0002",
-    email: "info@livinghopehospital.example",
+    gitwhatsapp: "0803 000 0002",
+    email: "livingho@livinghopehospital.com",
     street: "Plot 12, Hope Avenue",
     area: "Parakin, Ile-Ife, Osun State, Nigeria",
     hours: "Mon–Sat, 8:00am – 6:00pm",
